@@ -1,0 +1,63 @@
+@use '../../styles.scss' as *;
+
+.title {
+    font-size: 20px;
+    line-height: 24px;
+    color: $primary-color;
+    margin: 0 0 8px 0;
+}
+
+.salary {
+    margin-right: 16px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.experience {
+    color: $font-color-grey;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.group {
+    margin-bottom: 16px;
+}
+
+.employer {
+    color: $font-color-grey;
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 8px;
+}
+
+.badge {
+    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 9px;
+    line-height: 14px;
+    border-radius: 4px;
+    padding: 0 6px;
+    max-width: fit-content;
+    height: 16px;
+    vertical-align: middle;
+
+    background-color: var(--custom-bg);
+    color: white;
+}
+
+
+.city {
+    font-size: 16px;
+    line-height: 24px;
+    margin: 0;
+}
+
+.btn {
+    background-color: black;
+    color: white;
+    border-radius: 4px;
+    width: 172px;
+    height: 36px;
+    font-size: 16px;
+    line-height: 34px;
+}

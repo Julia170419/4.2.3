@@ -1,0 +1,76 @@
+@use '../../styles.scss' as *;
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: inherit;
+    height: 114px;
+    border-bottom: 1px solid rgba(15, 15, 16, 0.2);
+    margin-bottom: 24px;
+}
+
+.header {
+    font-weight: 700;
+    font-size: 26px;
+    margin: 0;
+    margin-bottom: 4px;
+}
+
+.mini-header {
+    color: $font-color-grey;
+    font-weight: 500;
+    font-size: 20px;
+    margin: 0;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-color: inherit;
+}
+
+.section {
+    position: absolute;
+    left: 12px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.input {
+    box-sizing: border-box;
+    padding-left: 36px;
+    width: 403px;
+    height: 42px;
+    background-color: inherit;
+    border-color: rgba(15, 15, 16, 0.2);
+    border-radius: 8px;
+}
+
+.input::placeholder {
+    color: rgba(15, 15, 16, 0.3);
+    font-weight: 400;
+}
+
+.btn {
+    background-color: $primary-color;
+    color: white;
+    height: 42px;
+    width: 93px;
+    border-radius: 4px;
+}
+
+.btn {
+    background-color: $primary-color;
+    color: white;
+    height: 42px;
+    width: 93px;
+    border-radius: 4px;
+}
