@@ -5,4 +5,8 @@ import svgr from 'vite-plugin-svgr'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), svgr()],
+  base: '/4.2.3/',
+    build: {
+      outDir: 'docs'
+    },
 })
