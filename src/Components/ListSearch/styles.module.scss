@@ -56,7 +56,7 @@
 
 .input::placeholder {
     color: rgba(15, 15, 16, 0.3);
-    font-weight: 400;
+    font-size: 16px;
 }
 
 .btn {
@@ -65,12 +65,5 @@
     height: 42px;
     width: 93px;
     border-radius: 4px;
-}
-
-.btn {
-    background-color: $primary-color;
-    color: white;
-    height: 42px;
-    width: 93px;
-    border-radius: 4px;
+    font-size: 16px;
 }
