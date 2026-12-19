@@ -34,7 +34,9 @@ export const fetchCards = createAsyncThunk<{ jobs: ItemCardProps[], totalPages: 
             salary: job.salary,
             experience: job.experience,
             space: job.space,
-            city: job.city
+            city: job.city,
+            description: job.description,
+            aboutCompany: job.about_company,
         })),
         totalPages: data.pagination?.totalPages || 1
       }

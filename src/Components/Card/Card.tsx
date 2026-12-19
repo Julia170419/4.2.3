@@ -1,9 +1,14 @@
 import { Card, Text, Badge, Group } from '@mantine/core';
 import { ActionButton } from '../../UI/Button/Button';
 import type { ItemCardProps } from '../../types';
+import { spaceColor, spaceLabels } from '../../types';
+import { useTypedDispatch } from '../../hooks/redux';
+import { openCard } from "../../reducers/CardSlice";
+import { Link } from 'react-router-dom';
 import style from './style.module.scss'
 
 export function ItemCard ({
+  id,
   title,
   salary,
   experience,
@@ -12,16 +17,7 @@ export function ItemCard ({
   city,
   className
 }: ItemCardProps) {
-  const spaceLabels: Record<string, string> = {
-    office: 'ОФИС',
-    hybrid: 'ГИБРИД',
-    remote: 'МОЖНО УДАЛЁННО'
-  }
-  const spaceColor: Record<string, string> = {
-    office: 'grey',
-    hybrid: 'black',
-    remote: 'rgba(54, 79, 199, 1)'
-  }
+  const dispatch = useTypedDispatch();
   return (
     <Card shadow="sm" padding="lg" withBorder className={className}>
       <Group justify="space-between" mt="md" mb="xs" className={style.group}>
@@ -39,7 +35,17 @@ export function ItemCard ({
         <p className={style.city}>{city}</p>
       </Group>
       
-      <ActionButton text='Смотреть вакансию' className={style.btn} />
+      <Link to={`/vacancies/${id}`}>
+      <ActionButton text='Смотреть вакансию' className={style.btn} onClick={() =>
+        dispatch(openCard({id,
+  title,
+  salary,
+  experience,
+  employer,
+  space,
+  city,
+  className}))
+      } /></Link>
     </Card>
   );
 }

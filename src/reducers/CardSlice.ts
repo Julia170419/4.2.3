@@ -1,9 +1,11 @@
 import type { ItemCardProps } from "../types";
+import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import { fetchCards } from './CardsThunks'
 
 interface CardState {
     cardList: ItemCardProps[],
+    card: ItemCardProps | null,
     filters: {
         search: string,
         city: string,
@@ -17,6 +19,7 @@ interface CardState {
 
 const initialState: CardState = {
     cardList: [],
+    card: null,
     filters: {
         search: '',
         city: 'Все города',
@@ -40,6 +43,10 @@ export const cardSlice = createSlice({
             }
             state.currentPage = 1;
         },
+        setSkills(state, action: PayloadAction<string[]>) {
+            state.filters.skills = action.payload;
+            state.currentPage = 1;
+        },
         removeSkill (state, action) {
             state.filters.skills = state.filters.skills.filter(item => item !== action.payload);
             state.currentPage = 1;
@@ -55,6 +62,9 @@ export const cardSlice = createSlice({
             state.filters.city = action.payload;
             state.currentPage = 1;
         },
+        openCard (state, action) {
+            state.card = action.payload;
+        }
    },
    extraReducers: builder => { 
     builder
@@ -75,6 +85,6 @@ export const cardSlice = createSlice({
     }
 })
 
-export const {addSkill, removeSkill, setSearchFilter, toggleCityFilter, togglePage} = cardSlice.actions;
+export const {addSkill, setSkills, removeSkill, setSearchFilter, toggleCityFilter, togglePage, openCard} = cardSlice.actions;
 
 export default cardSlice.reducer;

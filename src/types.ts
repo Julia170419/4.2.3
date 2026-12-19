@@ -20,7 +20,9 @@ export type ItemCardProps = {
   employer: string,
   space: string,
   city: string,
-  className?: string
+  className?: string,
+  description: string,
+  aboutCompany: string
 }
 
 
@@ -32,6 +34,8 @@ export type ApiJob = {
     experience: string;
     space: string;
     city: string;
+    description: string;
+    about_company: string;
 };
 
 export type MarkProps = {
@@ -47,3 +51,14 @@ export type NavigationProps = {
     currentPage: number;
     onPageChange: (page: number) => void;
 } & PaginationProps;
+
+export const spaceLabels: Record<string, string> = {
+    office: 'ОФИС',
+    hybrid: 'ГИБРИД',
+    remote: 'МОЖНО УДАЛЁННО'
+}
+export const spaceColor: Record<string, string> = {
+    office: 'grey',
+    hybrid: 'black',
+    remote: 'rgba(54, 79, 199, 1)'
+}
