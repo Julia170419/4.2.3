@@ -20,14 +20,14 @@
 }
 
 .group {
-    margin-bottom: 16px;
+    --mantine-spacing-xs: 16px;
 }
 
 .employer {
     color: $font-color-grey;
     font-size: 14px;
     line-height: 24px;
-    margin-bottom: 8px;
+    margin: 0 0 8px 0;
 }
 
 .badge {
@@ -36,10 +36,10 @@
     font-size: 9px;
     line-height: 14px;
     border-radius: 4px;
-    padding: 0 6px;
+    padding: 1px 6px;
     max-width: fit-content;
+    box-sizing: border-box;
     height: 16px;
-    vertical-align: middle;
 
     background-color: var(--custom-bg);
     color: white;

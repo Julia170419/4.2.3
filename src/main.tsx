@@ -6,6 +6,7 @@ import { Provider } from 'react-redux';
 import { setupStore } from './store/store';
 import App from './App.tsx'
 import "@fontsource-variable/open-sans/wght.css";
+// import '@mantine/core/styles.layer.css';
 import './index.css'
 
 const store = setupStore();

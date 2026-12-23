@@ -19,7 +19,7 @@ export function ItemCard ({
 }: ItemCardProps) {
   const dispatch = useTypedDispatch();
   return (
-    <Card shadow="sm" padding="lg" withBorder className={className}>
+    <Card shadow="sm" withBorder className={className}>
       <Group justify="space-between" mt="md" mb="xs" className={style.group}>
         <Text fw={600} className={style.title}>{title}</Text>
         <span className={style.salary}>{salary} ₽</span>
@@ -27,7 +27,7 @@ export function ItemCard ({
       </Group>
 
       <Group justify="space-between" mt="md" mb="xs" className={style.group}>
-        <span className={style.employer}>{employer}</span>
+        <p className={style.employer}>{employer}</p>
         <Badge className={style.badge}
   style={{
     '--custom-bg': spaceColor[space] 

@@ -1,5 +1,5 @@
-import { TextInput, NativeSelect } from '@mantine/core';
-import type { InputProps, InputSelectProps } from '../../types';
+import { TextInput, Select,  type SelectProps } from '@mantine/core';
+import type { InputProps } from '../../types';
 
 export function Input ({ placeholder, leftSection, ...props }: InputProps) {
   return <TextInput
@@ -10,11 +10,13 @@ export function Input ({ placeholder, leftSection, ...props }: InputProps) {
       />
 }
 
-export function InputSelect ({ leftSection, data, ...props }: InputSelectProps) {
-  return <NativeSelect
-        leftSection={leftSection}
-        leftSectionPointerEvents="none"
-        data={data}
-        {...props}
-      />
+export function InputSelect({ leftSection, data, ...props }: SelectProps) {
+  return (
+    <Select
+      leftSection={leftSection}
+      leftSectionPointerEvents="none"
+      data={data}
+      {...props}
+    />
+  );
 }

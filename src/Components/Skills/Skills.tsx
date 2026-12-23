@@ -10,6 +10,7 @@ import { useTypedSelector, useTypedDispatch } from '../../hooks/redux';
 import { fetchCards } from '../../reducers/CardsThunks';
 import { useState } from 'react';
 import style from './styles.module.scss'
+import '@mantine/core/styles/Popover.css';
 
 export function Skills ({ className }: SkillsProps) {
     const dispatch = useTypedDispatch();
@@ -75,18 +76,30 @@ export function Skills ({ className }: SkillsProps) {
                 wrapper: style.wrapper,
                 input: style.select,
                 section: style.section,
+                dropdown: style.dropdown,
+                option: style.option,
             }}
             data={['Все города', 'Москва', 'Санкт-Петербург']}
             leftSection={<Location />}
             value={filters.city}
-            onChange={(e) => {
-                const newCity = e.target.value;
+            onChange={(value) => {
+                const newCity = value ?? 'Все города';
                 dispatch(toggleCityFilter(newCity));
                 dispatch(fetchCards({
                     search: filters.search,
                     city: newCity === 'Все города' ? '' : newCity,
                     skills: filters.skills.join(',')
                 }))
+            }}
+            withScrollArea={false}
+            comboboxProps={{
+                position: 'bottom-start',
+                offset: 4,
+                middlewares: {
+                flip: false,
+                shift: true,
+                inline: false,
+                },
             }}
             />
         </div>

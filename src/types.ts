@@ -1,11 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import type { NativeSelectProps, PaginationProps, TextInputProps } from '@mantine/core';
+import type { PaginationProps, TextInputProps } from '@mantine/core';
 
 export type InputProps = TextInputProps;
-
-export type InputSelectProps = {
-    leftSection?: ReactNode
-} & NativeSelectProps
 
 export type ActionButtonProps = {
     text?: string,
