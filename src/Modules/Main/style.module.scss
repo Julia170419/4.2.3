@@ -19,30 +19,38 @@
     display: grid;
     grid-template-areas: 'skills cards';
     grid-template-columns: 317px 1fr;
+    column-gap: 24px;
 }
 
 .skills {
     grid-area: skills;
+    margin-top: 60px;
 }
 
 .cards-list {
-    margin: 0;
-    list-style: none;
+    grid-area: cards;
+}
+
+.links {
     margin-bottom: 24px;
 }
 
-.card {
-    background-color: white;
+.tab {
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0%;
+    font-weight: 400;
     box-sizing: border-box;
-    max-height: 248px;
-    padding: 24px;
-    border-radius: 12px;
-    grid-area: cards;
-    margin-bottom: 16px;
+    border: none;
+    background-color: transparent;
+    padding: 10px;
+    height: 36px;
 }
 
-.card:last-child {
-    margin-bottom: 0;
+.tab-active {
+    border-bottom: 2px solid $primary-color;
 }
 
 .pagination {

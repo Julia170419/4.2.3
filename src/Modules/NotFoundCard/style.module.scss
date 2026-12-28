@@ -1,0 +1,45 @@
+@use '../../styles.scss' as *;
+
+.card {
+    max-width: 707px;
+    margin: 72px auto 0;
+    box-sizing: border-box;
+    background-color: white;
+    padding: 32px;
+    border-radius: 12px;
+}
+
+.group {
+    --mantine-spacing-xs: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 34px;
+    line-height: 130%;
+    letter-spacing: 0%;
+    margin: 0 0 12px 0;
+}
+
+.subtitle {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    margin: 0;
+}
+
+.link {
+    color: white;
+    background-color: $primary-color;
+    width: 135px;
+    height: 42px;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 40px;
+    letter-spacing: 0%;
+    border-radius: 4px;
+    text-align: center;
+}

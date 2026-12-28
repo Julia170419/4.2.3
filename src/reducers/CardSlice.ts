@@ -1,34 +1,20 @@
-import type { ItemCardProps } from "../types";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchCards } from './CardsThunks'
 
 interface CardState {
-    cardList: ItemCardProps[],
-    card: ItemCardProps | null,
     filters: {
         search: string,
-        city: string,
         skills: string[]
     },
     currentPage: number,
-    totalPages: number,
-    isLoading: boolean,
-    error: string | null,
 }
 
 const initialState: CardState = {
-    cardList: [],
-    card: null,
     filters: {
         search: '',
-        city: 'Все города',
         skills: ['JavaScript', 'React', 'Redux', 'Python']
     },
     currentPage: 1,
-    totalPages: 1,
-    isLoading: false,
-    error: null,
 }
 
 export const cardSlice = createSlice({
@@ -58,33 +44,9 @@ export const cardSlice = createSlice({
             state.filters.search = action.payload;
             state.currentPage = 1;
         },
-        toggleCityFilter (state, action) {
-            state.filters.city = action.payload;
-            state.currentPage = 1;
-        },
-        openCard (state, action) {
-            state.card = action.payload;
-        }
-   },
-   extraReducers: builder => { 
-    builder
-        .addCase(fetchCards.pending, (state) => {
-            state.isLoading = true,
-            state.error = null
-        })
-        .addCase(fetchCards.fulfilled, (state, action) => {
-            state.isLoading = false,
-            state.error = null,
-            state.cardList = action.payload.jobs,
-            state.totalPages = action.payload.totalPages
-        })
-        .addCase(fetchCards.rejected, (state, action) => {
-            state.isLoading = false,
-            state.error = action.payload as string
-        })
-    }
+    },
 })
 
-export const {addSkill, setSkills, removeSkill, setSearchFilter, toggleCityFilter, togglePage, openCard} = cardSlice.actions;
+export const {addSkill, setSkills, removeSkill, setSearchFilter, togglePage} = cardSlice.actions;
 
 export default cardSlice.reducer;

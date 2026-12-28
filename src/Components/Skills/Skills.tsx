@@ -1,13 +1,10 @@
-import { InputSelect } from '../../UI/Input/Input';
 import { PillsInput, Pill } from '@mantine/core';
 import { ActionButton } from '../../UI/Button/Button';
-import { addSkill, removeSkill, toggleCityFilter } from '../../reducers/CardSlice';
+import { addSkill, removeSkill } from '../../reducers/CardSlice';
 import X from '../../assets/x.svg?react'
 import Plus from '../../assets/Plus.svg?react'
-import Location from '../../assets/location.svg?react'
 import type { SkillsProps } from '../../types';
 import { useTypedSelector, useTypedDispatch } from '../../hooks/redux';
-import { fetchCards } from '../../reducers/CardsThunks';
 import { useState } from 'react';
 import style from './styles.module.scss'
 import '@mantine/core/styles/Popover.css';
@@ -19,14 +16,8 @@ export function Skills ({ className }: SkillsProps) {
 
     const handleAddSkill = () => {
         if (!inputValue.trim()) return;
-        const newSkills = [...filters.skills, inputValue.trim()];
         dispatch(addSkill(inputValue));
         setInputValue('');
-        dispatch(fetchCards({
-            search: filters.search,
-            city: filters.city === 'Все города' ? '' : filters.city,
-            skills: newSkills.join(',')
-        }));
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -69,39 +60,6 @@ export function Skills ({ className }: SkillsProps) {
                     )}
                 </Pill.Group>
     </PillsInput>
-        </div>
-        <div className={style['location-container']}>
-            <InputSelect 
-            classNames={{
-                wrapper: style.wrapper,
-                input: style.select,
-                section: style.section,
-                dropdown: style.dropdown,
-                option: style.option,
-            }}
-            data={['Все города', 'Москва', 'Санкт-Петербург']}
-            leftSection={<Location />}
-            value={filters.city}
-            onChange={(value) => {
-                const newCity = value ?? 'Все города';
-                dispatch(toggleCityFilter(newCity));
-                dispatch(fetchCards({
-                    search: filters.search,
-                    city: newCity === 'Все города' ? '' : newCity,
-                    skills: filters.skills.join(',')
-                }))
-            }}
-            withScrollArea={false}
-            comboboxProps={{
-                position: 'bottom-start',
-                offset: 4,
-                middlewares: {
-                flip: false,
-                shift: true,
-                inline: false,
-                },
-            }}
-            />
         </div>
     </div>
   );

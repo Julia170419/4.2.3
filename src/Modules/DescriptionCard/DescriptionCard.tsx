@@ -38,7 +38,7 @@ export function DescriptionCard () {
     <div className={style['description-card']}>
       {card && (
         <>
-        <Card shadow="sm" padding="lg" withBorder className={style.card}>
+        <Card shadow="sm" withBorder className={style.card}>
       <Group justify="space-between" mt="md" mb="xs" className={style.group}>
         <Text fw={600} className={style.title}>{card.title}</Text>
         <span className={style.salary}>{card.salary} ₽</span>
@@ -46,7 +46,7 @@ export function DescriptionCard () {
       </Group>
 
       <Group justify="space-between" mt="md" mb="xs" className={style.group}>
-        <span className={style.employer}>{card.employer}</span>
+        <p className={style.employer}>{card.employer}</p>
         <Badge className={style.badge}
   style={{
     '--custom-bg': spaceColor[card.space] 
@@ -54,7 +54,7 @@ export function DescriptionCard () {
         <p className={style.city}>{card.city}</p>
       </Group>
     </Card>
-    <Card shadow="sm" padding="lg" withBorder className={style.card}>
+    <Card shadow="sm" withBorder className={style.card}>
       <Group justify="space-between" mt="md" className={style.section}>
         <Text fw={600} className={style.subtitle}>Компания</Text>
         <Text size="sm" c="dimmed" className={style.description}>

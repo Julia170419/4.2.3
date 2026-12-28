@@ -1,7 +1,6 @@
 import { Input } from '../../UI/Input/Input'
 import { ActionButton } from '../../UI/Button/Button';
-import { fetchCards } from '../../reducers/CardsThunks';
-import { setSearchFilter } from '../../reducers/CardSlice';
+import { setSearchFilter, togglePage } from '../../reducers/CardSlice';
 import { useTypedSelector, useTypedDispatch } from '../../hooks/redux';
 import Search from '../../assets/search.svg?react';
 import style from './styles.module.scss'
@@ -10,11 +9,7 @@ export function ListSearch () {
     const dispatch = useTypedDispatch();
     const filters = useTypedSelector(state => state.cardReducer.filters)
     const handleSearch = () => {
-        dispatch(fetchCards({
-            search: filters.search,
-            city: filters.city === 'Все города' ? '' : filters.city,
-            skills: filters.skills.join(',')
-        }))
+        dispatch(togglePage(1));
     }
 
     return (

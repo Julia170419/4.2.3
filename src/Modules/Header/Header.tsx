@@ -2,7 +2,6 @@ import HH from '../../assets/hh.svg?react';
 import FrontEnd from '../../assets/FrontEnd.svg?react';
 import User from '../../assets/user-circle.svg?react';
 import { Link } from 'react-router-dom';
-// import { Routes, Route, Link } from 'react-router-dom';
 import classNames from 'classnames';
 import style from './style.module.scss';
 
