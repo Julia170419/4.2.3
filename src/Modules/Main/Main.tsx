@@ -2,7 +2,7 @@ import { Tabs } from '@mantine/core';
 import { ListSearch } from "../../Components/ListSearch/ListSearch";
 import { Skills } from "../../Components/Skills/Skills";
 import { Link, useLocation } from 'react-router-dom';
-import { togglePage, setSearchFilter, setSkills } from "../../reducers/CardSlice";
+import { togglePage, setSearchFilter, setSkills, toggleCity } from "../../reducers/CardSlice";
 import { useTypedSelector, useTypedDispatch } from '../../hooks/redux';
 import { useEffect, useState } from "react";
 import { Outlet, useSearchParams } from "react-router-dom";
@@ -10,8 +10,15 @@ import classNames from 'classnames';
 import style from './style.module.scss';
 
 export function Main () {
+    const dispatch = useTypedDispatch();
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const isPetersburg = location.pathname.includes('/petersburg');
+
+    useEffect(() => {
+        dispatch(toggleCity(isPetersburg ? 'petersburg' : 'moscow'))
+    }, [isPetersburg, dispatch])
 
     const activeTab = location.pathname.includes('/petersburg')
     ? 'Saint-Petersburg'
@@ -26,7 +33,6 @@ export function Main () {
     };
 
     const { filters, currentPage } = useTypedSelector(state => state.cardReducer);
-    const dispatch = useTypedDispatch();
     const skills = filters.skills;
     const search = filters.search;
     const [firstRender, setFirstRender] = useState<boolean>(true);
@@ -41,7 +47,7 @@ export function Main () {
         if (page !== null) dispatch(togglePage(page !== null ? Number(page) : 1));
         
         setFirstRender(false);
-    }, [searchParams, dispatch])
+    }, [searchParams, dispatch]);
 
     useEffect(() => {
         if (firstRender) return;
@@ -56,7 +62,7 @@ export function Main () {
     }, [firstRender, search, skills, currentPage, searchParams, setSearchParams]);
 
     return (
-        <main className={style.main}>
+        <div className={style.main}>
             <div className={style.container}>
             <ListSearch />
             <div className={style['main-container']}>
@@ -68,9 +74,6 @@ export function Main () {
                     renderRoot={(props) => (
                         <Link {...props} to={makeTo("/vacancies/moscow")} />
                     )}
-                    // onClick={() => {
-                    //         dispatch(toggleCityFilter('Москва'))
-                    //         }}
                         className={classNames(style.tab, activeTab === 'Moscow' && style['tab-active'])}>
                         Москва
                     </Tabs.Tab>
@@ -79,9 +82,6 @@ export function Main () {
                     renderRoot={(props) => (
                         <Link {...props} to={makeTo("/vacancies/petersburg")} />
                     )}
-            //         onClick={() => {
-            //     dispatch(toggleCityFilter('Санкт-Петербург'))
-            // }}
             className={classNames(style.tab, activeTab === 'Saint-Petersburg' && style['tab-active'])}>
                         Санкт-Петербург
                     </Tabs.Tab>
@@ -91,6 +91,6 @@ export function Main () {
             </Tabs>
     </div>
     </div>
-        </main>
+        </div>
     )
 }

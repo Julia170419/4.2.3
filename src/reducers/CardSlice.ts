@@ -7,6 +7,7 @@ interface CardState {
         skills: string[]
     },
     currentPage: number,
+    city: string
 }
 
 const initialState: CardState = {
@@ -15,6 +16,7 @@ const initialState: CardState = {
         skills: ['JavaScript', 'React', 'Redux', 'Python']
     },
     currentPage: 1,
+    city: 'moscow'
 }
 
 export const cardSlice = createSlice({
@@ -44,9 +46,12 @@ export const cardSlice = createSlice({
             state.filters.search = action.payload;
             state.currentPage = 1;
         },
+        toggleCity (state, action) {
+            state.city = action.payload
+        }
     },
 })
 
-export const {addSkill, setSkills, removeSkill, setSearchFilter, togglePage} = cardSlice.actions;
+export const {addSkill, setSkills, removeSkill, setSearchFilter, togglePage, toggleCity} = cardSlice.actions;
 
 export default cardSlice.reducer;

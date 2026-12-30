@@ -1,11 +1,12 @@
 import HH from '../../assets/hh.svg?react';
 import FrontEnd from '../../assets/FrontEnd.svg?react';
 import User from '../../assets/user-circle.svg?react';
-import { Link } from 'react-router-dom';
-import classNames from 'classnames';
+import { NavLink } from 'react-router-dom';
 import style from './style.module.scss';
+import { useTypedSelector } from '../../hooks/redux';
 
 export function Header () {
+    const city = useTypedSelector(state => state.cardReducer.city);
     return (
         <header className={style.header}>
             <div className={style['left-section']}>
@@ -13,14 +14,11 @@ export function Header () {
                 <FrontEnd />
             </div>
                 <nav className={style.nav}>
-                    <li className={style.item}>
-                        <Link to="/vacancies" className={classNames(style.link, style['link--active'])}>Вакансии FE</Link>
-                        <span className={classNames(style.circle, style['circle--active'])}></span>
-                    </li>
-                    <li className={style.item}>
-                        <User />
-                        <Link to="#" className={style.link}>Обо мне</Link>
-                    </li>
+                        <NavLink to={`/vacancies/${city}`} className={({isActive}) => isActive ? style['link--active'] : style.link}>Вакансии FE</NavLink>
+                        <NavLink to="/about" className={({isActive}) => isActive ? style['link--active'] : style.link}>
+                            <User />
+                            Обо мне
+                        </NavLink>
                 </nav>
         </header>
     )
